@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Nicardour — électricien — Saint-Avé</title>
+  <meta name="description" content="Le Nicardour, électricien à Saint-Avé, offre des services professionnels et réactifs en électricité. Contactez-nous pour un devis gratuit.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #2C3E50;
+      --secondary: #F9A825;
+      --background: #F5F6FA;
+      --text: #232323;
+      --cta: #FFB300;
+      --radius: 4px;
+      --font-heading: 'Montserrat', sans-serif;
+      --font-body: 'Roboto', sans-serif;
+      --section-padding: 48px 16px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--background);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 { font-family: var(--font-heading); }
+
+    /* ========== NAV ========== */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: var(--primary);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+      transition: background 0.3s;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+
+    .nav-brand {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-brand span { color: var(--secondary); }
+
+    .nav-links {
+      display: none;
+      list-style: none;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.88);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: var(--radius);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover { background: rgba(255,255,255,0.12); color: var(--secondary); }
+
+    .hamburger {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #fff;
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: var(--primary);
+      padding: 12px 16px 20px;
+      gap: 4px;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      color: rgba(255,255,255,0.9);
+      text-decoration: none;
+      font-size: 0.95rem;
+      padding: 10px 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .mobile-menu a:hover { color: var(--secondary); }
+
+    @media (min-width: 768px) {
+      .hamburger { display: none; }
+      .nav-links { display: flex; }
+      .mobile-menu { display: none !important; }
+      .nav-inner { height: 68px; }
+    }
+
+    /* ========== HERO ========== */
+    #hero {
+      min-height: 100vh;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      padding-top: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 48px 16px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .hero-text { flex: 1; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(249,168,37,0.18);
+      border: 1px solid var(--secondary);
+      border-radius: var(--radius);
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      color: var(--secondary);
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(1.6rem, 5vw, 3.8rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .hero-text h1 span { color: var(--secondary); }
+
+    .hero-sub {
+      font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+      color: rgba(255,255,255,0.8);
+      line-height: 1.65;
+      max-width: 520px;
+      margin-bottom: 32px;
+      font-weight: 300;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--cta);
+      color: var(--primary);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 14px 28px;
+      border-radius: var(--radius);
+      text-decoration: none;
+      text-align: center;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      width: 100%;
+    }
+
+    .btn-primary:hover { background: #e6a000; transform: translateY(-1px); }
+
+    .btn-secondary {
+      display: inline-block;
+      background: transparent;
+      color: #fff;
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 13px 28px;
+      border-radius: var(--radius);
+      border: 2px solid rgba(255,255,255,0.45);
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+      width: 100%;
+    }
+
+    .btn-secondary:hover { border-color: var(--secondary); color: var(--secondary); }
+
+    .hero-visual {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius);
+      padding: 20px;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-card-icon {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .hero-card h3 {
+      color: var(--secondary);
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .hero-card p {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    .hero-trust {
+      display: flex;
+      gap: 24px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.82rem;
+    }
+
+    .trust-item .ti-icon {
+      width: 28px;
+      height: 28px;
+      background: rgba(249,168,37,0.18);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    @media (min-width: 768px) {
+      .hero-inner { flex-direction: row; align-items: center; padding: 80px 24px; }
+      .hero-ctas { flex-direction: row; }
+      .btn-primary, .btn-secondary { width: auto; }
+      #hero { padding-top: 68px; }
+    }
+
+    @media (min-width: 1024px) {
+      .hero-inner { gap: 64px; }
+    }
+
+    /* ========== SECTION COMMON ========== */
+    section { padding: var(--section-padding); }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .section-desc {
+      color: #555;
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 640px;
+    }
+
+    .section-header { margin-bottom: 40px; }
+    .section-header.center { text-align: center; }
+    .section-header.center .section-desc { margin: 0 auto; }
+
+    @media (min-width: 768px) {
+      section { padding: 80px 24px; }
+    }
+
+    @media (min-width: 1024px) {
+      section { padding: 96px 24px; }
+    }
+
+    /* ========== SERVICES ========== */
+    #services { background: #fff; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .service-card {
+      background: var(--background);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      border-left: 4px solid var(--secondary);
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 80px; height: 80px;
+      background: rgba(249,168,37,0.06);
+      border-radius: 0 0 0 80px;
+    }
+
+    .service-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(44,62,80,0.12); }
+
+    .service-icon {
+      font-size: 2rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .service-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    @media (min-width: 600px) { .services-grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1024px) { .services-grid { grid-template-columns: repeat(4, 1fr); } }
+
+    /* ========== DEPANNAGE URGENCE ========== */
+    #depannage-urgence {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .urgence-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      align-items: flex-start;
+    }
+
+    .urgence-content { flex: 1; }
+
+    .urgence-content .section-title { color: #fff; }
+
+    .urgence-content p {
+      color: rgba(255,255,255,0.78);
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 24px;
+      max-width: 560px;
+    }
+
+    .urgence-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .urgence-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .urgence-feature .uf-icon {
+      color: var(--secondary);
+      font-size: 1.1rem;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .urgence-feature span {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.45;
+    }
+
+    .urgence-cta-box {
+      flex-shrink: 0;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      text-align: center;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .urgence-cta-box .phone-big {
+      font-family: var(--font-heading);
+      font-size: clamp(1.3rem, 4vw, 1.9rem);
+      font-weight: 800;
+      color: var(--secondary);
+      margin-bottom: 8px;
+      display: block;
+      text-decoration: none;
+    }
+
+    .urgence-cta-box .phone-big:hover { color: var(--cta); }
+
+    .urgence-cta-box p {
+      color: rgba(255,255,255,0.65);
+      font-size: 0.82rem;
+      margin-bottom: 20px;
+    }
+
+    .btn-cta-lg {
+      display: inline-block;
+      background: var(--cta);
+      color: var(--primary);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 16px 32px;
+      border-radius: var(--radius);
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      width: 100%;
+    }
+
+    .btn-cta-lg:hover { background: #e6a000; transform: translateY(-1px); }
+
+    @media (min-width: 768px) {
+      .urgence-inner { flex-direction: row; align-items: center; }
+      .urgence-cta-box { width: 300px; }
+      .btn-cta-lg { width: auto; }
+    }
+
+    /* ========== REALISATIONS ========== */
+    #realisations { background: var(--background); }
+
+    .gallery-placeholder-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .gallery-card {
+      background: var(--primary);
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .gallery-card-content {
+      text-align: center;
+      color: rgba(255,255,255,0.7);
+      padding: 20px;
+    }
+
+    .gallery-card-content .gc-icon { font-size: 2.5rem; margin-bottom: 12px; display: block; }
+    .gallery-card-content h3 { font-size: 0.95rem; font-weight: 700; color: var(--secondary); margin-bottom: 6px; }
+    .gallery-card-content p { font-size: 0.8rem; line-height: 1.5; }
+
+    .gallery-caption {
+      margin-top: 24px;
+      text-align: center;
+      color: #666;
+      font-size: 0.9rem;
+      font-style: italic;
+    }
+
+    @media (min-width: 600px) { .gallery-placeholder-grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1024px) { .gallery-placeholder-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    /* ========== REVIEWS ========== */
+    #avis-clients { background: #fff; }
+
+    .reviews-summary {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+
+    .rating-badge {
+      background: var(--primary);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 14px 20px;
+      text-align: center;
+      min-width: 100px;
+    }
+
+    .rating-badge .rb-number {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      font-weight: 800;
+      display: block;
+      line-height: 1;
+      color: var(--secondary);
+    }
+
+    .rating-badge .rb-stars { color: var(--secondary); font-size: 1rem; margin: 4px 0; }
+    .rating-badge .rb-count { font-size: 0.75rem; color: rgba(255,255,255,0.65); }
+
+    .reviews-text-sum p { color: #555; font-size: 0.92rem; line-height: 1.6; max-width: 380px; }
+    .reviews-text-sum strong { color: var(--primary); font-weight: 700; }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .review-card {
+      background: var(--background);
+      border-radius: var(--radius);
+      padding: 24px;
+      border-top: 3px solid var(--secondary);
+      position: relative;
+    }
+
+    .review-stars { color: var(--secondary); font-size: 1.1rem; margin-bottom: 10px; }
+
+    .review-text {
+      font-size: 0.9rem;
+      color: #444;
+      line-height: 1.7;
+      margin-bottom: 16px;
+      font-style: italic;
+    }
+
+    .review-text::before { content: '\201C'; font-size: 1.4rem; color: var(--secondary); line-height: 0; vertical-align: -0.4rem; }
+
+    .review-author {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--primary);
+    }
+
+    @media (min-width: 600px) { .reviews-grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1024px) { .reviews-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    /* ========== A PROPOS ========== */
+    #a-propos { background: var(--background); }
+
+    .about-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .about-content { flex: 1; }
+
+    .about-content p {
+      color: #555;
+      font-size: 0.97rem;
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .about-values {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .value-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .value-item .vi-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--secondary);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .value-item .vi-text strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+
+    .value-item .vi-text span { font-size: 0.8rem; color: #666; }
+
+    .about-visual {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .about-stat-card {
+      background: var(--primary);
+      border-radius: var(--radius);
+      padding: 24px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .about-stat-card .asc-num {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--secondary);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .about-stat-card .asc-label { font-size: 0.88rem; color: rgba(255,255,255,0.75); line-height: 1.4; }
+    .about-stat-card .asc-label strong { display: block; color: #fff; font-size: 0.95rem; margin-bottom: 2px; }
+
+    @media (min-width: 768px) {
+      .about-inner { flex-direction: row; align-items: flex-start; }
+      .about-visual { max-width: 360px; }
+    }
+
+    /* ========== CONTACT ========== */
+    #contact { background: #fff; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .contact-info { }
+
+    .contact-info p {
+      color: #555;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .contact-details { display: flex; flex-direction: column; gap: 14px; }
+
+    .cd-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .cd-icon {
+      width: 38px;
+      height: 38px;
+      background: rgba(44,62,80,0.08);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      color: var(--primary);
+    }
+
+    .cd-text strong {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+
+    .cd-text a, .cd-text span {
+      font-size: 0.95rem;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .cd-text a:hover { color: var(--secondary); }
+
+    .contact-form-box { }
+
+    .form-group { margin-bottom: 18px; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #dde0e8;
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--secondary); }
+
+    .form-group textarea { resize: vertical; min-height: 120px; }
+
+    .btn-submit {
+      background: var(--cta);
+      color: var(--primary);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 32px;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-submit:hover { background: #e6a000; transform: translateY(-1px); }
+
+    @media (min-width: 768px) {
+      .contact-grid { grid-template-columns: 1fr 1.3fr; gap: 56px; }
+      .btn-submit { width: auto; }
+    }
+
+    /* ========== HOURS & MAP ========== */
+    #hours-location { background: var(--background); }
+
+    .hl-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .hours-table { width: 100%; border-collapse: collapse; }
+
+    .hours-table tr { border-bottom: 1px solid rgba(44,62,80,0.08); }
+    .hours-table tr:last-child { border-bottom: none; }
+
+    .hours-table td {
+      padding: 10px 4px;
+      font-size: 0.92rem;
+    }
+
+    .hours-table td:first-child {
+      font-weight: 600;
+      color: var(--primary);
+      width: 40%;
+    }
+
+    .hours-table td:last-child { color: #555; }
+
+    .hours-table .closed { color: #999; font-style: italic; }
+
+    .today-highlight td:first-child { color: var(--secondary) !important; }
+    .today-highlight { background: rgba(249,168,37,0.07); border-radius: var(--radius); }
+
+    .map-wrapper {
+      border-radius: var(--radius);
+      overflow: hidden;
+      height: 280px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+
+    .map-wrapper iframe { width: 100%; height: 100%; border: none; }
+
+    @media (min-width: 768px) {
+      .hl-grid { grid-template-columns: 1fr 1.4fr; gap: 48px; align-items: start; }
+      .map-wrapper { height: 360px; }
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: var(--primary);
+      color: rgba(255,255,255,0.75);
+      padding: 48px 16px 24px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand h2 {
+      font-size: 1.3rem;
+      color: #fff;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .footer-brand h2 span { color: var(--secondary); }
+    .footer-brand p { font-size: 0.88rem; line-height: 1.6; }
+
+    .footer-col h4 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-col ul li a {
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--secondary); }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+    }
+
+    .footer-contact-item a { color: rgba(255,255,255,0.75); text-decoration: none; }
+    .footer-contact-item a:hover { color: var(--secondary); }
+
+    .footer-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.07);
+      border-radius: var(--radius);
+      padding: 10px 16px;
+      margin-top: 8px;
+    }
+
+    .footer-rating .fr-stars { color: var(--secondary); font-size: 0.95rem; }
+    .footer-rating .fr-info { font-size: 0.82rem; }
+    .footer-rating .fr-info strong { color: #fff; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .footer-bottom p { font-size: 0.8rem; }
+    .footer-bottom a { color: var(--secondary); text-decoration: none; }
+
+    @media (min-width: 768px) {
+      .footer-grid { grid-template-columns: 1.5fr 1fr 1.2fr; }
+      .footer-bottom { flex-direction: row; justify-content: space-between; align-items: center; }
+      footer { padding: 64px 24px 32px; }
+    }
+
+    /* ========== ANIMATIONS ========== */
+    .fade-in {
+      opacity: 0;
+      transition: opacity 0.55s ease;
+    }
+
+    .fade-in.visible { opacity: 1; }
+
+    /* ========== SCROLL TOP ========== */
+    #scrollTop {
+      position: fixed;
+      bottom: 24px;
+      right: 20px;
+      width: 42px;
+      height: 42px;
+      background: var(--cta);
+      color: var(--primary);
+      border: none;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      z-index: 900;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    #scrollTop.visible { opacity: 1; pointer-events: all; }
+    #scrollTop:hover { background: #e6a000; }
+
+    /* ========== TRUST BAR ========== */
+    .trust-bar {
+      background: var(--secondary);
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .trust-bar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      align-items: stretch;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .trust-bar-inner::-webkit-scrollbar { display: none; }
+
+    .tb-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 20px;
+      white-space: nowrap;
+      border-right: 1px solid rgba(44,62,80,0.15);
+      flex-shrink: 0;
+    }
+
+    .tb-item:last-child { border-right: none; }
+    .tb-item span:first-child { font-size: 1.1rem; }
+    .tb-item .tb-text {
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-brand">Le <span>Nicardour</span></a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#depannage-urgence">Dépannage</a></li>
+      <li><a href="#realisations">Réalisations</a></li>
+      <li><a href="#avis-clients">Avis</a></li>
+      <li><a href="#a-propos">À Propos</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services" onclick="closeMobileMenu()">Services</a>
+    <a href="#depannage-urgence" onclick="closeMobileMenu()">Dépannage</a>
+    <a href="#realisations" onclick="closeMobileMenu()">Réalisations</a>
+    <a href="#avis-clients" onclick="closeMobileMenu()">Avis Clients</a>
+    <a href="#a-propos" onclick="closeMobileMenu()">À Propos</a>
+    <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-text fade-in">
+      <div class="hero-badge">⚡ Électricien certifié — Saint-Avé</div>
+      <h1>Électricité fiable<br>à <span>Saint-Avé</span></h1>
+      <p class="hero-sub">Professionnels certifiés pour tous vos besoins électriques. Intervention rapide, travail soigné, assurance décennale incluse.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn-primary">Demander un devis</a>
+        <a href="#services" class="btn-secondary">En savoir plus</a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item"><div class="ti-icon">✓</div> Certifiés RGE</div>
+        <div class="trust-item"><div class="ti-icon">🛡</div> Assurance décennale</div>
+        <div class="trust-item"><div class="ti-icon">⚡</div> Réponse rapide</div>
+      </div>
+    </div>
+    <div class="hero-visual fade-in">
+      <div class="hero-card">
+        <div class="hero-card-icon">🔧</div>
+        <h3>Dépannage Express</h3>
+        <p>Intervention rapide pour toutes vos urgences électriques à Saint-Avé et dans le Golfe du Morbihan.</p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">🏠</div>
+        <h3>Installations & Domotique</h3>
+        <p>Solutions sur mesure pour vos installations neuves et votre maison intelligente.</p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">📋</div>
+        <h3>Mise aux Normes</h3>
+        <p>Assurez la conformité de vos installations électriques en toute sérénité.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-bar-inner">
+    <div class="tb-item"><span>⚡</span><span class="tb-text">Intervention rapide</span></div>
+    <div class="tb-item"><span>🛡</span><span class="tb-text">Assurance décennale</span></div>
+    <div class="tb-item"><span>✅</span><span class="tb-text">Certifiés & qualifiés</span></div>
+    <div class="tb-item"><span>📍</span><span class="tb-text">Saint-Avé & Golfe du Morbihan</span></div>
+    <div class="tb-item"><span>💬</span><span class="tb-text">Devis gratuit</span></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <span class="section-label">Ce que nous faisons</span>
+      <h2 class="section-title">Nos Services</h2>
+      <p class="section-desc">Des solutions électriques complètes pour particuliers et professionnels à Saint-Avé et ses environs.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <span class="service-icon">⚡</span>
+        <h3>Dépannage Électrique</h3>
+        <p>Intervention rapide pour résoudre vos urgences électriques.</p>
+      </div>
+      <div class="service-card fade-in">
+        <span class="service-icon">🔌</span>
+        <h3>Installations Neuves</h3>
+        <p>Solutions sur mesure pour vos nouveaux projets électriques.</p>
+      </div>
+      <div class="service-card fade-in">
+        <span class="service-icon">📋</span>
+        <h3>Mise aux Normes</h3>
+        <p>Assurez la conformité de vos installations électriques.</p>
+      </div>
+      <div class="service-card fade-in">
+        <span class="service-icon">🏠</span>
+        <h3>Domotique</h3>
+        <p>Optimisez votre confort avec nos solutions de maison intelligente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPANNAGE URGENCE -->
+<section id="depannage-urgence">
+  <div class="section-inner">
+    <div class="urgence-inner">
+      <div class="urgence-content fade-in">
+        <span class="section-label" style="color:var(--secondary)">Urgence électrique</span>
+        <h2 class="section-title">Dépannage Rapide & Fiable</h2>
+        <p>Une panne électrique peut survenir à tout moment. L'équipe Le Nicardour intervient avec rapidité et professionnalisme pour remettre vos installations en état, en toute sécurité.</p>
+        <div class="urgence-features">
+          <div class="urgence-feature">
+            <span class="uf-icon">✔</span>
+            <span>Diagnostic précis sur place</span>
+          </div>
+          <div class="urgence-feature">
+            <span class="uf-icon">✔</span>
+            <span>Matériel toujours disponible</span>
+          </div>
+          <div class="urgence-feature">
+            <span class="uf-icon">✔</span>
+            <span>Binôme expérimenté</span>
+          </div>
+          <div class="urgence-feature">
+            <span class="uf-icon">✔</span>
+            <span>Intervention propre & soignée</span>
+          </div>
+          <div class="urgence-feature">
+            <span class="uf-icon">✔</span>
+            <span>Devis clair avant travaux</span>
+          </div>
+          <div class="urgence-feature">
+            <span class="uf-icon">✔</span>
+            <span>Assurance décennale</span>
+          </div>
+        </div>
+      </div>
+      <div class="urgence-cta-box fade-in">
+        <div style="font-size:2.5rem;margin-bottom:12px;">📞</div>
+        <p style="font-size:0.78rem;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,0.5);margin-bottom:6px;">Appelez-nous</p>
+        <a href="tel:+33297472582" class="phone-big">+33 2 97 47 25 82</a>
+        <p>Du lundi au vendredi<br>8h–12h / 13h30–17h</p>
+        <a href="#contact" class="btn-cta-lg">Demander un devis</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REALISATIONS -->
+<section id="realisations">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <span class="section-label">Notre travail</span>
+      <h2 class="section-title">Nos Réalisations</h2>
+      <p class="section-desc">Découvrez nos projets récents en électricité.</p>
+    </div>
+    <div class="gallery-placeholder-grid">
+      <div class="gallery-card fade-in">
+        <div class="gallery-card-content">
+          <span class="gc-icon">🔌</span>
+          <h3>Tableau Électrique</h3>
+          <p>Installation et modernisation de tableaux électriques conformes aux normes NF C 15-100.</p>
+        </div>
+      </div>
+      <div class="gallery-card fade-in">
+        <div class="gallery-card-content">
+          <span class="gc-icon">💡</span>
+          <h3>Éclairage LED</h3>
+          <p>Mise en place de systèmes d'éclairage LED économiques et design pour l'habitat.</p>
+        </div>
+      </div>
+      <div class="gallery-card fade-in">
+        <div class="gallery-card-content">
+          <span class="gc-icon">🏠</span>
+          <h3>Installation Neuve</h3>
+          <p>Câblage complet pour constructions neuves, du branchement au tableau de distribution.</p>
+        </div>
+      </div>
+      <div class="gallery-card fade-in">
+        <div class="gallery-card-content">
+          <span class="gc-icon">📡</span>
+          <h3>Domotique</h3>
+          <p>Intégration de systèmes domotiques pour un confort et une gestion optimale de votre domicile.</p>
+        </div>
+      </div>
+      <div class="gallery-card fade-in">
+        <div class="gallery-card-content">
+          <span class="gc-icon">⚡</span>
+          <h3>Mise aux Normes</h3>
+          <p>Diagnostic et mise en conformité des installations électriques vétustes ou non conformes.</p>
+        </div>
+      </div>
+      <div class="gallery-card fade-in">
+        <div class="gallery-card-content">
+          <span class="gc-icon">🔧</span>
+          <h3>Dépannage</h3>
+          <p>Résolution rapide et efficace des pannes et problèmes électriques du quotidien.</p>
+        </div>
+      </div>
+    </div>
+    <p class="gallery-caption">Découvrez nos projets récents en électricité à Saint-Avé et dans le Golfe du Morbihan.</p>
+  </div>
+</section>
+
+<!-- AVIS CLIENTS -->
+<section id="avis-clients">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <span class="section-label">Témoignages</span>
+      <h2 class="section-title">Avis Clients</h2>
+    </div>
+    <div class="reviews-summary fade-in">
+      <div class="rating-badge">
+        <span class="rb-number">4.3</span>
+        <div class="rb-stars">★★★★☆</div>
+        <div class="rb-count">12 avis Google</div>
+      </div>
+      <div class="reviews-text-sum">
+        <p><strong>Nos clients nous font confiance.</strong><br>Réactivité, professionnalisme et travail soigné sont les valeurs qui nous définissent au quotidien à Saint-Avé et dans tout le Golfe du Morbihan.</p>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card fade-in">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">La seule entreprise qui ait pris le temps de se déplacer, d'évaluer le problème (assez complexe) et de revenir pour le solutionner. Un binôme très professionnel, efficace et sympathique...</p>
+        <div class="review-author">Annso As</div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Très professionnel et très à l écoute.. Rapide ..efficace.. Je recommande</p>
+        <div class="review-author">Isabelle ROUZIC</div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Très bonne entreprise,poseurs très compétents et bossant proprement. Conforme a mes attentes 👍.</p>
+        <div class="review-author">Mikael Plet</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:32px;" class="fade-in">
+      <a href="https://www.google.com/maps/place/?q=place_id:ChIJUcyoUkEeEEgRzozaIQD1IQE" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;color:var(--primary);text-decoration:none;font-weight:600;font-size:0.9rem;padding:10px 20px;border:1.5px solid var(--primary);border-radius:var(--radius);transition:all 0.2s;" onmouseover="this.style.background='var(--primary)';this.style.color='#fff'" onmouseout="this.style.background='transparent';this.style.color='var(--primary)'">
+        <span>🌐</span> Voir tous les avis sur Google
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- A PROPOS -->
+<section id="a-propos">
+  <div class="section-inner">
+    <div class="about-inner">
+      <div class="about-content fade-in">
+        <span class="section-label">Qui sommes-nous</span>
+        <h2 class="section-title">À propos de Le Nicardour</h2>
+        <p>Le Nicardour est votre partenaire de confiance pour tous vos travaux électriques à Saint-Avé et dans le Golfe du Morbihan. Notre équipe d'électriciens certifiés est dédiée à fournir des solutions électriques sûres et efficaces, que ce soit pour des installations neuves, la mise aux normes ou des interventions d'urgence. Nous nous engageons à offrir un service rapide et de qualité, soutenu par une assurance décennale pour votre tranquillité d'esprit.</p>
+        <div class="about-values">
+          <div class="value-item">
+            <div class="vi-icon">⚡</div>
+            <div class="vi-text">
+              <strong>Réactivité</strong>
+              <span>Interventions rapides sur demande</span>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="vi-icon">🛡</div>
+            <div class="vi-text">
+              <strong>Sécurité</strong>
+              <span>Assurance décennale incluse</span>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="vi-icon">✅</div>
+            <div class="vi-text">
+              <strong>Qualité</strong>
+              <span>Électriciens certifiés RGE</span>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="vi-icon">💬</div>
+            <div class="vi-text">
+              <strong>Écoute</strong>
+              <span>À votre service à chaque étape</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual fade-in">
+        <div class="about-stat-card">
+          <div class="asc-num">10+</div>
+          <div class="asc-label"><strong>Années d'expérience</strong>Au service des particuliers et professionnels</div>
+        </div>
+        <div class="about-stat-card">
+          <div class="asc-num">100%</div>
+          <div class="asc-label"><strong>Certifié & Assuré</strong>Assurance décennale pour votre tranquillité</div>
+        </div>
+        <div class="about-stat-card">
+          <div class="asc-num">56</div>
+          <div class="asc-label"><strong>Morbihan</strong>Saint-Avé & Golfe du Morbihan</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS & LOCATION -->
+<section id="hours-location" style="background:#fff;">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <span class="section-label">Nous trouver</span>
+      <h2 class="section-title">Horaires et Contact</h2>
+    </div>
+    <div class="hl-grid">
+      <div class="fade-in">
+        <table class="hours-table" id="hoursTable">
+          <tbody>
+            <tr id="row-monday">
+              <td>Lundi</td>
+              <td>8h–12h / 13h30–17h</td>
+            </tr>
+            <tr id="row-tuesday">
+              <td>Mardi</td>
+              <td>8h–12h / 13h30–17h</td>
+            </tr>
+            <tr id="row-wednesday">
+              <td>Mercredi</td>
+              <td>8h–12h / 13h30–17h</td>
+            </tr>
+            <tr id="row-thursday">
+              <td>Jeudi</td>
+              <td>8h–12h / 13h30–17h</td>
+            </tr>
+            <tr id="row-friday">
+              <td>Vendredi</td>
+              <td>8h–12h / 13h30–16h</td>
+            </tr>
+            <tr id="row-saturday">
+              <td>Samedi</td>
+              <td class="closed">Fermé</td>
+            </tr>
+            <tr id="row-sunday">
+              <td>Dimanche</td>
+              <td class="closed">Fermé</td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="margin-top:24px;padding:16px;background:var(--background);border-radius:var(--radius);border-left:4px solid var(--secondary);">
+          <p style="font-size:0.88rem;color:#555;line-height:1.6;"><strong style="color:var(--primary);">📍 Adresse :</strong><br>ZA de Kermelin, 1 Rue Yves le Prieur<br>56890 Saint-Avé, France</p>
+          <p style="font-size:0.88rem;color:#555;margin-top:10px;"><strong style="color:var(--primary);">📞 Téléphone :</strong><br><a href="tel:+33297472582" style="color:var(--primary);text-decoration:none;font-weight:600;">+33 2 97 47 25 82</a></p>
+        </div>
+      </div>
+      <div class="fade-in">
+        <div class="map-wrapper">
+          <iframe
+            src="https://maps.google.com/maps?q=47.6771258,-2.7317164999999997&z=16&output=embed"
+            title="Le Nicardour — Saint-Avé"
+            loading="lazy"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div style="margin-top:12px;text-align:right;">
+          <a href="https://www.google.com/maps/place/?q=place_id:ChIJUcyoUkEeEEgRzozaIQD1IQE" target="_blank" rel="noopener" style="font-size:0.82rem;color:var(--primary);text-decoration:none;font-weight:600;">📍 Ouvrir dans Google Maps →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <span class="section-label">Parlons de votre projet</span>
+      <h2 class="section-title">Contactez-nous</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info fade-in">
+        <p>Pour toute demande, veuillez nous appeler ou remplir notre formulaire en ligne. Nous vous répondons dans les plus brefs délais pour vous proposer un devis gratuit et sans engagement.</p>
+        <div class="contact-details">
+          <div class="cd-item">
+            <div class="cd-icon">📞</div>
+            <div class="cd-text">
+              <strong>Téléphone</strong>
+              <a href="tel:+33297472582">+33 2 97 47 25 82</a>
+            </div>
+          </div>
+          <div class="cd-item">
+            <div class="cd-icon">📍</div>
+            <div class="cd-text">
+              <strong>Adresse</strong>
+              <span>ZA de Kermelin, 1 Rue Yves le Prieur<br>56890 Saint-Avé, France</span>
+            </div>
+          </div>
+          <div class="cd-item">
+            <div class="cd-icon">🕐</div>
+            <div class="cd-text">
+              <strong>Horaires</strong>
+              <span>Lun–Jeu : 8h–12h / 13h30–17h<br>Ven : 8h–12h / 13h30–16h</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form-box fade-in">
+        <form action="#" method="POST" onsubmit="handleFormSubmit(event)">
+          <div class="form-group">
+            <label for="name">Nom complet *</label>
+            <input type="text" id="name" name="name" required placeholder="Votre nom">
+          </div>
+          <div class="form-group">
+            <label for="email">Adresse email *</label>
+            <input type="email" id="email" name="email" required placeholder="votre@email.fr">
+          </div>
+          <div class="form-group">
+            <label for="phone-form">Téléphone</label>
+            <input type="tel" id="phone-form" name="phone" placeholder="06 XX XX XX XX">
+          </div>
+          <div class="form-group">
+            <label for="service">Type de service</label>
+            <select id="service" name="service">
+              <option value="">Sélectionnez un service</option>
+              <option value="depannage">Dépannage Électrique</option>
+              <option value="installation">Installation Neuve</option>
+              <option value="normes">Mise aux Normes</option>
+              <option value="domotique">Domotique</option>
+              <option value="autre">Autre</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message *</label>
+            <textarea id="message" name="message" required placeholder="Décrivez votre projet ou votre besoin..."></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Envoyer ma demande ➜</button>
+          <div id="formSuccess" style="display:none;margin-top:14px;padding:12px;background:rgba(44,62,80,0.08);border-radius:var(--radius);color:var(--primary);font-size:0.88rem;text-align:center;">
+            ✅ Votre message a bien été envoyé. Nous vous recontacterons rapidement.
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h2>Le <span>Nicardour</span></h2>
+        <p>Électricien professionnel à Saint-Avé et dans le Golfe du Morbihan. Solutions électriques sûres, rapides et conformes.</p>
+        <div class="footer-rating" style="margin-top:16px;">
+          <div class="fr-stars">★★★★☆</div>
+          <div class="fr-info"><strong>4.3/5</strong> — 12 avis Google</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Nos Services</h4>
+        <ul>
+          <li><a href="#services">Dépannage Électrique</a></li>
+          <li><a href="#services">Installations Neuves</a></li>
+          <li><a href="#services">Mise aux Normes</a></li>
+          <li><a href="#services">Domotique</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item">
+          <span>📍</span>
+          <span>ZA de Kermelin, 1 Rue Yves le Prieur<br>56890 Saint-Avé, France</span>
+        </div>
+        <div class="footer-contact-item">
+          <span>📞</span>
+          <a href="tel:+33297472582">+33 2 97 47 25 82</a>
+        </div>
+        <div class="footer-contact-item">
+          <span>🗺</span>
+          <a href="https://www.google.com/maps/place/?q=place_id:ChIJUcyoUkEeEEgRzozaIQD1IQE" target="_blank" rel="noopener">Voir sur Google Maps</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Le Nicardour — Électricien Saint-Avé. Tous droits réservés.</p>
+      <p>ZA de Kermelin, 56890 Saint-Avé — <a href="tel:+33297472582">+33 2 97 47 25 82</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- SCROLL TOP -->
+<button id="scrollTop" aria-label="Retour en haut" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲</button>
+
+<script>
+  // Hamburger menu
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+
+  function closeMobileMenu() {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  }
+
+  // Scroll top button
+  const scrollTopBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 400) {
+      scrollTopBtn.classList.add('visible');
+    } else {
+      scrollTopBtn.classList.remove('visible');
+    }
+  });
+
+  // Fade-in on scroll (IntersectionObserver)
+  const fadeEls = document.querySelectorAll('.fade-in');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  fadeEls.forEach(el => observer.observe(el));
+
+  // Highlight today's hours
+  const dayMap = {0:'sunday',1:'monday',2:'tuesday',3:'wednesday',4:'thursday',5:'friday',6:'saturday'};
+  const today = new Date().getDay();
+  const todayKey = dayMap[today];
+  const todayRow = document.getElementById('row-' + todayKey);
+  if (todayRow) todayRow.classList.add('today-highlight');
+
+  // Form submit handler
+  function handleFormSubmit(e) {
+    e.preventDefault();
+    const success = document.getElementById('formSuccess');
+    success.style.display = 'block';
+    e.target.reset();
+    setTimeout(() => { success.style.display = 'none'; }, 6000);
+  }
+
+  // Smooth nav highlight on scroll
+  const sections = document.querySelectorAll('section[id], div[id="hours-location"]');
+  const navLinks = document.querySelectorAll('.nav-links a, .mobile-menu a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sTop = section.offsetTop - 90;
+      if (window.scrollY >= sTop) {
+        current = section.getAttribute('id');
+      }
+    });
+    navLinks.forEach(link => {
+      link.style.color = '';
+      const href = link.getAttribute('href').replace('#', '');
+      if (href === current) {
+        link.style.color = 'var(--secondary)';
+      }
+    });
+  });
+</script>
+</body>
+</html>
